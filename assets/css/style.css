@@ -1,0 +1,242 @@
+:root {
+    --primary: #0077b6;
+    --secondary: #00b4d8;
+    --accent: #ff9f1c;
+    --dark: #03045e;
+    --light: #f8f9fa;
+    --white: #ffffff;
+    --gradient: linear-gradient(135deg, #03045e 0%, #0077b6 100%);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--light);
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Navbar */
+.navbar {
+    transition: all 0.3s ease;
+    padding: 20px 0;
+}
+
+.navbar.scrolled {
+    background: rgba(3, 4, 94, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo-img {
+    height: 40px;
+}
+
+.navbar-brand span {
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: calc(100% - 20px);
+}
+
+.btn-booking {
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 50px;
+    padding: 8px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-booking:hover {
+    background: var(--white);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(3, 4, 94, 0.6), rgba(3, 4, 94, 0.6)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.wave-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 0;
+}
+
+/* Section Common */
+.section-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    margin: 10px auto 0;
+}
+
+/* Cards */
+.ride-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ride-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.ride-card img {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ride-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Gallery */
+.gallery-img {
+    cursor: pointer;
+    transition: filter 0.3s ease, transform 0.3s ease;
+    height: 300px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.gallery-img:hover {
+    filter: brightness(1.1) contrast(1.1);
+    transform: scale(1.02);
+}
+
+/* Facility Item */
+.facility-item {
+    transition: all 0.3s ease;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+.facility-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-5px);
+}
+
+/* Booking Card */
+.booking-card {
+    background: var(--gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+.booking-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 119, 182, 0.25);
+    border-color: var(--primary);
+}
+
+/* Animations */
+[data-aos] {
+    pointer-events: none;
+}
+
+.aos-animate {
+    pointer-events: auto;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+    .navbar {
+        background: var(--dark) !important;
+    }
+    .hero-section h1 {
+        font-size: 3rem;
+    }
+}
